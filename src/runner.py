@@ -43,8 +43,9 @@ class Runner:
             bezier.append(tmp)
         for i in range (len(self.file_content)):
             bezier[self.file_content[i][1]][self.file_content[i][0]] = self.file_content[i][2]
+            #print(bezier)
         return bezier
 
     def runner(self):
         self.get_file_content(self.grid_size)
-        bezier = self.bezier_curve()
+        bezier = self.bezier_grid()
