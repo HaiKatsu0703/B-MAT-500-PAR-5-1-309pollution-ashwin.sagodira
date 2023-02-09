@@ -34,7 +34,7 @@ class Runner:
             self.file_content.append((line_content))
             line_content = []
     
-    def bezier_surface(self):
+    def bezier_grid(self):
         bezier = []
         for i in range(0, self.grid_size):
             tmp = []
