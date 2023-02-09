@@ -29,6 +29,12 @@ def get_nb_type(type, int_nb):
         status = False
     return status
 
+def check_coord(x, y, size):
+    if x < 0 or x > size - 2 or y < 0 or y > size - 2:
+        return False
+    if size <= 0:
+        return False
+
 
 def args_handling(argv):
     if len(argv) == 2 and (argv[1] == "-h" or argv[1] == "-help"):
@@ -41,3 +47,5 @@ def args_handling(argv):
         raise TypeError
     if stat(argv[2]).st_size == 0:
         raise OSError
+    if check_coord(float(argv[3]) / (int(argv[1]) - 1), float(argv[4]) / (int(argv[1]) - 1),  int(argv[1])) == False:
+        raise ValueError
