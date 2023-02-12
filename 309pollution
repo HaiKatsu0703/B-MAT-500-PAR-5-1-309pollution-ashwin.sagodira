@@ -20,6 +20,12 @@ def main(argv):
     except OSError:
         print("ERROR: OSError", file=sys.stderr)
         exit(84)
+    except IndexError:
+        print("ERROR: IndexError", file=sys.stderr)
+        exit(84)
+    except ValueError:
+        print("ERROR: ValueError", file=sys.stderr)
+        exit(84)
     return 0
 
 if ( __name__ == '__main__'):
