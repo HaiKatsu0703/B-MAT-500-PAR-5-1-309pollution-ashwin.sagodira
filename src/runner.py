@@ -35,6 +35,14 @@ class Runner:
             self.file_content.append((line_content))
             line_content = []
     
+    def fill_grid(self, bezier):
+        for i in range (len(self.file_content)):
+            if self.file_content[i][0] < 0 or self.file_content[i][0] > self.grid_size - 1 or self.file_content[i][1] < 0 or self.file_content[i][1] > self.grid_size - 1:
+                exit(84)
+            bezier[self.file_content[i][1]][self.file_content[i][0]] = self.file_content[i][2]
+            #print(bezier)
+        return bezier
+    
     def bezier_grid(self):
         bezier = []
         for i in range(0, self.grid_size):
@@ -42,10 +50,7 @@ class Runner:
             for j in range (0, self.grid_size):
                 tmp.append(0)
             bezier.append(tmp)
-        for i in range (len(self.file_content)):
-            bezier[self.file_content[i][1]][self.file_content[i][0]] = self.file_content[i][2]
-            #print(bezier)
-        return bezier
+        return self.fill_grid(bezier)
 
     def bezier_surface(self):
         surface = 0
